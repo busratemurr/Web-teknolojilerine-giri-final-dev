@@ -1,0 +1,1737 @@
+
+<!DOCTYPE html>
+<html lang="tr">                                                                   
+<head>                                                                             
+<meta charset="UTF-8">                                                             
+<meta name="viewport" content="width=device-width, initial-scale=1.0">            
+<title>Sahaf & Co. — Kitap Dünyası</title>                                         
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">    
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">    
+<style>          
+
+  :root {                                                                                                                                           
+  --bg: #f5f0e8;                                 
+  --bg2: #ede7d9;                                
+  --surface: #e8dece;                           
+  --card: #ffffff;                             
+  --border: #d4c5aa;                             
+  --border-soft: #e0d5c0;                       
+  --gold: #8b5e2a;                               
+  --gold-light: #a87240;                        
+  --gold-pale: #c9975a;                        
+  --cream: #2a1f0e;                             
+  --cream-soft: #5a4535;                        
+  --muted: #9a8470;                            
+  --red: #b5341f;                               
+  --green: #3a7a4a;                             
+  --amber: #7a4e1a;                             
+  --amber-dim: rgba(139,94,42,.10);              
+  --shadow: 0 2px 16px rgba(90,60,20,.10);       
+  --shadow-lg: 0 8px 40px rgba(90,60,20,.16);}   
+
+*{margin:0;                                        
+  padding:0;                                       
+  box-sizing:border-box}                           
+body{background: var(--bg);                        
+  color:var(--cream);                              
+  font-family:'DM Sans',sans-serif;             
+  min-height:100vh; }                             
+a{text-decoration:none;                           
+  color:inherit}                                   
+
+nav{position:sticky;                               
+  top:0;                                           
+  z-index:100;                                            
+  background:rgba(245,240,232,.97);             
+  backdrop-filter:blur(14px);                      
+  border-bottom:1px solid var(--border);           
+  padding:0 2rem;                                
+  box-shadow:0 1px 0 var(--border-soft)}         
+.nav-inner{                                        
+  max-width:1500px;                                
+  margin:auto;                                
+  display:grid;                                  
+  grid-template-columns:auto 1fr auto;             
+  align-items:center;                              
+  gap:1rem;                                      
+  height:64px;}                                   
+.logo-group {
+  display: flex;                                  
+  align-items: center;                           
+  gap: .55rem;                                    
+  white-space: nowrap;                             
+  flex-shrink: 0;}                                 
+.logo {
+  font-family: 'Playfair Display', serif;          
+  font-size: 1.45rem;                              
+  color: var(--gold);                              
+  letter-spacing: .04em;                           
+  cursor: pointer;                                 
+  transition: .2s;                                 
+  text-decoration: none;                          
+  display: flex;                                   
+  align-items: center;                            
+  gap: .45rem;}                                    
+.logo:hover {color: var(--gold-light);}            
+.logo span {color: var(--cream-soft);              
+  font-style: italic;}                            
+.logo-svg {width: 30px;                           
+  height: 30px;                                    
+  flex-shrink: 0;}                                 
+
+.btn-archive-nav {display: inline-flex;            
+  align-items: center;                             
+  gap: .4rem;                                      
+  background: var(--gold);                         
+  color: #fff;                                  
+  padding: .35rem .9rem;                           
+  border-radius: 50px;                             
+  font-weight: 500;                                
+  font-size: .82rem;                              
+  border: none;                                   
+  cursor: pointer;                                 
+  transition: .2s;                                
+  white-space: nowrap;                             
+  letter-spacing: .02em;                           
+  box-shadow: 0 2px 8px rgba(139,94,42,.20);}    
+.btn-archive-nav:hover {
+  background: var(--gold-light);                   
+  transform: translateY(-1px);                     
+  box-shadow: 0 4px 14px rgba(139,94,42,.30);}   
+.btn-archive-nav i {font-size: .75rem;}            
+
+.search-wrap {display: flex;                       
+  justify-content: center;                         
+  position: relative;}                             
+
+.search-bar {position: relative;                   
+  width: 100%;                                     
+  max-width: 320px;                               
+  transition: max-width .35s cubic-bezier(.4,0,.2,1);}
+.search-bar:focus-within {max-width: 520px;}       
+.search-bar input {width: 100%;                    
+  background: #fff;                             
+  border: 1.5px solid var(--border);               
+  border-radius: 50px;                             
+  padding: .48rem 2.5rem .48rem 1.1rem;            
+  color: var(--cream);                             
+  font-size: .88rem;                               
+  font-family: 'DM Sans', sans-serif;            
+  transition: .2s;                                 
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.04);}  
+.search-bar input:focus {outline: none;            
+  border-color: var(--gold);                       
+  box-shadow: 0 0 0 3px rgba(139,94,42,.10);}    
+.search-bar input::placeholder {color: var(--muted);}  
+.search-bar i {position: absolute;                 
+  right: .85rem;                                   
+  top: 50%;                                        
+  transform: translateY(-50%);                     
+  color: var(--muted);                             
+  font-size: .83rem;                              
+  pointer-events: none;}                           
+
+.search-results-bar {display: none;              
+  position: absolute;                              
+  top: calc(100% + 6px);                           
+  left: 50%;                                       
+  transform: translateX(-50%);                     
+  width: 100%;                                     
+  max-width: 520px;                                
+  background: #fff;                             
+  border: 1.5px solid var(--border);               
+  border-radius: 14px;                             
+  overflow: hidden;                                
+  max-height: 260px;                               
+  overflow-y: auto;                                
+  box-shadow: var(--shadow-lg);                    
+  z-index: 200;}                                   
+.search-results-bar.visible {display: block;}      
+.search-result-item {display: flex;                
+  align-items: center;                             
+  gap: .7rem;                                     
+  padding: .55rem 1rem;                           
+  cursor: pointer;                                 
+  transition: .15s;                               
+  font-size: .83rem;                             
+  border-bottom: 1px solid var(--border-soft);}    
+.search-result-item:last-child {border-bottom: none;}  
+.search-result-item:hover { background: var(--bg);}    
+.search-result-item .sri-emoji {font-size: 1.15rem;   
+  flex-shrink: 0;}                                 
+.search-result-item .sri-info {flex: 1;            
+  overflow: hidden;}                               
+.search-result-item .sri-title {white-space: nowrap;   
+  overflow: hidden;                                
+  text-overflow: ellipsis;                         
+  color: var(--cream);}                            
+.search-result-item .sri-sub {font-size: .72rem;   
+  color: var(--muted);}                            
+.search-result-item .sri-price {color: var(--gold);    
+  font-weight: 600;                                
+  white-space: nowrap;}                            
+.search-no-result {padding: .8rem 1rem;            
+  font-size: .83rem;                              
+  color: var(--muted);}                            
+
+.nav-right {display: flex;                         
+  align-items: left;                             
+  gap: .2rem;                                   
+  justify-content: flex-end;}                      
+.nav-btn {background: none;                        
+  border: none;                                    
+  color: var(--cream-soft);                        
+  cursor: pointer;                                 
+  font-size: 1.05rem;                             
+  padding: .38rem .5rem;                           
+  border-radius: 8px;                              
+  position: relative;                              
+  transition: .2s;}                               
+.nav-btn:hover {background: var(--surface);        
+  color: var(--gold);}                             
+.nav-btn .badge {position: absolute;               
+  top: 2px;                                        
+  right: 2px;                                      
+  background: var(--red);                          
+  color: #fff;                                   
+  border-radius: 50%;                              
+  width: 16px;                                     
+  height: 16px;                                    
+  font-size: .55rem;                              
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  font-weight: 700;}                             
+.nav-btn .notif-badge {background: var(--gold);    
+  color: #fff;}                                  
+
+.notif-wrapper {position: relative;}               
+.notif-panel {position: absolute;                  
+  top: calc(100% + 6px);                           
+  right: 0;                                        
+  width: 310px;                                  
+  background: #fff;                              
+  border: 1.5px solid var(--border);               
+  border-radius: 14px;                             
+  box-shadow: var(--shadow-lg);                    
+  z-index: 300;                                    
+  display: none;                                   
+  animation: slideDown .2s ease;}                  
+.notif-panel.open {display: block;}                
+@keyframes slideDown {
+  from {opacity: 0;                                
+    transform: translateY(-8px);}                  
+  to {opacity: 1;                                  
+    transform: translateY(0);}}                    
+.notif-header {padding: 1rem 1.2rem;               
+  border-bottom: 1px solid var(--border-soft);     
+  font-weight: 500;                               
+  font-size: .95rem;                               
+  color: var(--gold);                             
+  display: flex;                                  
+  align-items: center;                             
+  gap: .5rem;}                                    
+.notif-empty {padding: 2rem 1.2rem;                
+  text-align: center;                            
+  color: var(--muted);                           
+  font-size: .83rem;}                              
+  .notif-empty i {display: block;                  
+  font-size: 1.8rem;                              
+  margin-bottom: .6rem;                            
+  color: var(--border);}                          
+.notif-item {padding: .85rem 1.2rem;              
+  border-bottom: 1px solid var(--border-soft);     
+  display: flex;                                   
+  gap: .8rem;                                    
+  align-items: flex-start;                         
+  cursor: pointer;                                 
+  transition: .15s;}                              
+.notif-item:hover {background: var(--bg);}         
+.notif-item:last-child {border-bottom: none;}      
+.notif-item i {color: var(--gold);                 
+  margin-top: .15rem;                              
+  font-size: .9rem;}                               
+.notif-item p {font-size: .82rem;                  
+  color: var(--cream);                             
+  line-height: 1.4;}                               
+.notif-item span {font-size: .72rem;               
+  color: var(--muted);                             
+  display: block;                                  
+  margin-top: .2rem;}                              
+
+.page {display: none;}                             
+.page.active {display: block;}                     
+
+.hero{max-width:1500px;margin:3rem auto;padding:0 2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem}                                                    
+.hero-text h1 em {color: var(--gold);              
+  font-style: italic;}                             
+.hero-text p {color: var(--muted);                 
+  margin: 1.2rem 0 2rem;                           
+  font-size: 1.05rem;                              
+  line-height: 1.7;}                               
+.btn-primary {display: inline-flex;                
+  align-items: center;                             
+  gap: .6rem;                                     
+  background: var(--gold);                         
+  color: #fff;                                   
+  padding: .75rem 1.6rem;                          
+  border-radius: 50px;                             
+  font-weight: 500;                                
+  font-size: .95rem;                               
+  transition: .2s;                              
+  border: none;                                    
+  cursor: pointer;                                 
+  box-shadow: 0 3px 12px rgba(139,94,42,.25);}   
+.btn-primary:hover {background: var(--gold-light); 
+  transform: translateY(-2px);                     
+  box-shadow: 0 6px 20px rgba(139,94,42,.30);}   
+
+.hero-visual {display: grid;                       
+  grid-template-columns: repeat(3, 1fr);           
+  gap: .8rem;}                                     
+.hero-book {background: #fff;                    
+  border-radius: 12px;                             
+  border: 1.5px solid var(--border-soft);          
+  overflow: hidden;                                
+  aspect-ratio: .65;                               
+  display: flex;                                   
+  flex-direction: column;                          
+  align-items: center;                             
+  justify-content: flex-end;                       
+  padding: .6rem;                                  
+  font-size: .72rem;                               
+  color: var(--muted);                             
+  transition: .3s;                                
+  cursor: pointer;                                 
+  box-shadow: var(--shadow);}                      
+.hero-book:hover {border-color: var(--gold);       
+  transform: translateY(-4px);                     
+  box-shadow: var(--shadow-lg);}                   
+.hero-book .cover {width: 100%;                    
+  flex: 1;                                         
+  border-radius: 8px;                              
+  margin-bottom: .4rem;}                            
+.hb1 .cover {background: linear-gradient(135deg, #c4a882, #8b5e2a);}     
+.hb2 .cover {background: linear-gradient(135deg, #a8c4a2, #4a7a44);}
+.hb3 .cover {background: linear-gradient(135deg, #a2aec4, #3a4e7a);}
+.hb4 .cover {background: linear-gradient(135deg, #c4baa2, #7a6a3a);}
+.hb5 .cover {background: linear-gradient(135deg, #c4a2b2, #7a3a5a);}
+.hb6 .cover {background: linear-gradient(135deg, #a2bec4, #3a6a7a);}
+
+.section {max-width: 1500px;                       
+  margin: 3rem auto;                               
+  padding: 0 2rem;}                                
+.section-head {display: flex;                      
+  justify-content: space-between;                  
+  align-items: flex-end;                           
+  margin-bottom: 1.6rem;}                          
+.section-head h2 {font-family: 'Playfair Display', serif; 
+  font-size: 1.8rem;                               
+  color: var(--cream);}                            
+.section-head h2 span {color: var(--gold);}        
+.see-all {color: var(--gold);                      
+  font-size: .88rem;                               
+  display: flex;                                   
+  align-items: center;                             
+  gap: .3rem;                                      
+  cursor: pointer;                                 
+  transition: .2s;                                 
+  font-weight: 500;}                               
+.see-all:hover {color: var(--gold-light);}         
+
+.books-grid {display: grid;                        
+  grid-template-columns: repeat(7, 1fr);           
+  gap: 1rem;}                                   
+.book-card {background: #fff;                    
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 14px;                             
+  overflow: hidden;                                
+  cursor: pointer;                                 
+  transition: .25s;                               
+  position: relative;                              
+  box-shadow: var(--shadow);}                      
+.book-card:hover {border-color: var(--gold-pale);  
+  transform: translateY(-5px);                     
+  box-shadow: var(--shadow-lg);}                   
+.book-cover-img {width: 100%;                      
+  aspect-ratio: .65;                               
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  font-size: 2.2rem;                               
+  position: relative;                              
+  overflow: hidden;}                               
+.book-cover-img img {position: absolute;           
+  inset: 0;                                        
+  width: 100%;                                     
+  height: 100%;                                    
+  object-fit: cover;}                              
+.book-cover-img .emoji-fallback {position: relative;  
+  z-index: 1;}                                     
+.book-cover-img::after {content: '';               
+  position: absolute;                              
+  inset: 0;                                        
+  background: linear-gradient(to bottom, transparent 50%, rgba(90,60,20,.15)); 
+  z-index: 2;}                                     
+.book-info {padding: .7rem .75rem .4rem;}          
+.book-info h3 {font-size: .82rem;                  
+  font-weight: 500;                                
+  white-space: nowrap;                             
+  overflow: hidden;                                
+  text-overflow: ellipsis;                         
+  color: var(--cream);}                            
+.book-info .author {font-size: .72rem;             
+  color: var(--muted);                             
+  margin: .15rem 0;}                               
+.book-info .price {font-size: .9rem;               
+  font-weight: 600;                                
+  color: var(--gold);}                             
+.book-info .price s {font-size: .72rem;            
+  color: var(--muted);                             
+  font-weight: 400;                                
+  margin-left: .3rem;}                             
+.book-actions {display: flex;                      
+  gap: .4rem;                                      
+  padding: .4rem .6rem .7rem;}                     
+.book-actions button {flex: 1;                     
+  padding: .4rem;                                  
+  border-radius: 7px;                              
+  border: none;                                    
+  cursor: pointer;                                 
+  font-size: .74rem;                               
+  transition: .15s;                                
+  font-family: 'DM Sans', sans-serif;}             
+.btn-cart {background: var(--gold);                
+  color: #fff;                                   
+  font-weight: 500;}                               
+.btn-cart:hover {background: var(--gold-light);}   
+.btn-fav {background: var(--bg);                   
+  color: var(--muted);                             
+  border: 1.5px solid var(--border) !important;    
+  transition: .2s !important;}                     
+.btn-fav:hover {color: #e74c3c;                  
+  border-color: #e74c3c !important;              
+  background: #fff2f0;}                          
+.btn-fav.liked {color: #e74c3c !important;       
+  border-color: #e74c3c !important;              
+  background: #fff0f0 !important;}               
+.badge-new {position: absolute;                    
+  top: .5rem;                                      
+  left: .5rem;                                     
+  background: var(--gold);                         
+  color: #fff;                                   
+  font-size: .6rem;                                
+  font-weight: 700;                                
+  padding: .18rem .45rem;                          
+  border-radius: 50px;                             
+  letter-spacing: .05em;                           
+  z-index: 3;}                                     
+.badge-sale {background: var(--red);               
+  color: #fff;}                                  
+.stars {color: var(--gold-pale);                   
+  font-size: .68rem;                               
+  margin: .1rem 0;}                                
+
+.archive-page-header {                             
+  background: linear-gradient(135deg, #3a2510 0%, #6b3d18 50%, #8b5e2a 100%);
+  padding: 3rem 2rem 2.5rem;                       
+  color: #fff;}                                  
+  .archive-page-header-inner {max-width: 1500px;   
+  margin: auto;}                                   
+.archive-back {display: inline-flex;               
+  align-items: center;                             
+  gap: .5rem;                                     
+  color: rgba(255,255,255,.7);                   
+  font-size: .85rem;                               
+  cursor: pointer;                                 
+  margin-bottom: 1.5rem;                           
+  transition: .2s;                                
+  background: none;                                
+  border: none;                                    
+  font-family: 'DM Sans', sans-serif;}             
+.archive-back:hover {color: #fff;}               
+.archive-page-header h1 {font-family: 'Playfair Display', serif; 
+  font-size: 2.4rem;                               
+  margin-bottom: .5rem;}                           
+.archive-page-header p {color: rgba(255,255,255,.7); 
+  font-size: .95rem;}                              
+.archive-page-body {max-width: 1500px;             
+  margin: 2.5rem auto;                             
+  padding: 0 2rem;}                                
+.archive-layout {display: grid;                    
+  grid-template-columns: 220px 1fr;                
+  gap: 2rem;                                       
+  align-items: start;}                             
+.filter-box {background: #fff;                   
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 16px;                             
+  padding: 1.4rem;                                 
+  position: sticky;                                
+  top: 80px;                                       
+  box-shadow: var(--shadow);}                      
+.filter-box h3 {font-size: .9rem;                  
+  font-weight: 600;                                
+  margin-bottom: 1rem;                             
+  color: var(--gold);                              
+  display: flex;                                   
+  align-items: center;                             
+  gap: .5rem;                                     
+  text-transform: uppercase;                       
+  letter-spacing: .06em;}                          
+.filter-group {margin-bottom: 1.3rem;}             
+.filter-group label {font-size: .75rem;            
+  color: var(--muted);                             
+  display: block;                                  
+  margin-bottom: .5rem;                            
+  text-transform: uppercase;                       
+  letter-spacing: .06em;}                          
+.filter-group select {width: 100%;                 
+  background: var(--bg);                           
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 8px;                              
+  padding: .42rem .7rem;                           
+  color: var(--cream);                             
+  font-size: .82rem;                               
+  font-family: 'DM Sans', sans-serif;              
+  transition: .2s;}                                
+.filter-group select:focus {outline: none;         
+  border-color: var(--gold);}                      
+.check-list {display: flex;                        
+  flex-direction: column;                          
+  gap: .5rem;}                                     
+.check-list label {display: flex;                  
+  align-items: center;                             
+  gap: .6rem;                                     
+  font-size: .82rem;                               
+  cursor: pointer;                                 
+  color: var(--cream-soft);}                       
+.check-list input[type=checkbox] {accent-color: var(--gold);}   
+.filter-apply {width: 100%;                        
+  margin-top: .5rem;                               
+  padding: .6rem;                                  
+  background: var(--gold);                         
+  color: #fff;                                   
+  border: none;                                    
+  border-radius: 9px;                              
+  font-weight: 500;                                
+  cursor: pointer;                                 
+  font-family: 'DM Sans', sans-serif;              
+  transition: .2s;                                
+  font-size: .85rem;}                              
+.filter-apply:hover {background: var(--gold-light);} 
+.archive-grid {display: grid;                      
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));  
+  gap: 1rem;}                                      
+
+  .search-page {max-width: 1500px;                 
+  margin: 2rem auto;                               
+  padding: 0 2rem;}                                
+.search-page-bar-wrap {display: flex;              
+  align-items: center;                             
+  gap: 1rem;                                     
+  margin-bottom: 2rem;                             
+  background: #fff;                              
+  border: 1.5px solid var(--border);               
+  border-radius: 16px;                             
+  padding: .8rem 1.2rem;                           
+  box-shadow: var(--shadow);}                      
+.search-page-input {flex: 1;                       
+  background: none;                                
+  border: none;                                    
+  outline: none;                                   
+  font-size: 1rem;                                 
+  color: var(--cream);                             
+  font-family: 'DM Sans', sans-serif;}             
+.search-page-input::placeholder { color: var(--muted);} 
+.search-page-icon {color: var(--gold);             
+  font-size: 1rem;}                                
+.search-results-grid {display: grid;               
+  grid-template-columns: repeat(7, 1fr);           
+  gap: 1rem;}                                     
+.search-page-empty {text-align: center;            
+  padding: 4rem 1rem;                              
+  color: var(--muted);}                            
+.search-page-empty i {font-size: 3rem;             
+  display: block;                                  
+  margin-bottom: 1rem;                             
+  color: var(--border);}                           
+
+.overlay {position: fixed;                         
+  inset: 0;                                        
+  background: rgba(50,35,15,.45);                
+  z-index: 300;                                    
+  display: none;                                   
+  align-items: flex-start;                         
+  justify-content: flex-end;}                      
+.overlay.open {display: flex;}                     
+.side-panel {background: #fff;                   
+  width: min(420px, 100vw);                        
+  height: 100vh;                                   
+  border-left: 1.5px solid var(--border-soft);     
+  padding: 1.8rem;                                 
+  overflow-y: auto;                                
+  animation: slideRight .25s ease;                 
+  box-shadow: -8px 0 40px rgba(90,60,20,.12);}   
+@keyframes slideRight {
+  from {
+    transform: translateX(100%);}                  
+  to {
+    transform: translateX(0);}}                    
+  .panel-header {display: flex;                    
+  justify-content: space-between;                  
+  align-items: center;                             
+  margin-bottom: 1.8rem;}                          
+.panel-header h2 {font-family: 'Playfair Display', serif; 
+  font-size: 1.4rem;                               
+  color: var(--cream);}                            
+.close-btn {background: none;                      
+  border: none;                                    
+  color: var(--muted);                             
+  font-size: 1.3rem;                               
+  cursor: pointer;                                 
+  transition: .2s;}                               
+.close-btn:hover {color: var(--cream);}            
+.cart-item {display: flex;                         
+  gap: 1rem;                                       
+  padding: 1rem 0;                                 
+  border-bottom: 1px solid var(--border-soft);}    
+.cart-item-cover {width: 55px;                     
+  height: 80px;                                    
+  border-radius: 8px;                              
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  font-size: 1.5rem;                               
+  flex-shrink: 0;                                  
+  border: 1px solid var(--border-soft);}           
+.cart-item-info {flex: 1;}                         
+.cart-item-info h4 {font-size: .9rem;              
+  font-weight: 500;                                
+  color: var(--cream);}                            
+.cart-item-info p {font-size: .8rem;               
+  color: var(--muted);                             
+  margin: .2rem 0;}                                
+.cart-item-price {color: var(--gold);              
+  font-weight: 600;                                
+  font-size: .95rem;}                              
+.qty-ctrl {display: flex;                          
+  align-items: center;                             
+  gap: .5rem;                                      
+  margin-top: .4rem;}                              
+.qty-ctrl button {width: 24px;                     
+  height: 24px;                                    
+  border-radius: 50%;                              
+  border: 1.5px solid var(--border);               
+  background: var(--bg);                           
+  color: var(--cream);                             
+  cursor: pointer;                                 
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  font-size: .85rem;}                              
+.qty-ctrl span {font-size: .85rem;                 
+  min-width: 20px;                                 
+  text-align: center;}                             
+.cart-total {margin-top: 1.5rem;                   
+  padding: 1rem;                                   
+  background: var(--bg2);                          
+  border-radius: 10px;                             
+  display: flex;                                   
+  justify-content: space-between;                  
+  align-items: center;                             
+  border: 1px solid var(--border-soft);}           
+.cart-total strong {font-size: 1.1rem;             
+  color: var(--gold);}                             
+.checkout-btn {width: 100%;                        
+  margin-top: 1rem;                                
+  padding: .9rem;                                  
+  background: var(--gold);                         
+  color: #fff;                                   
+  border: none;                                    
+  border-radius: 10px;                             
+  font-weight: 600;                                
+  font-size: 1rem;                                 
+  cursor: pointer;                                 
+  font-family: 'Playfair Display', serif;          
+  transition: .2s;}                               
+.checkout-btn:hover {background: var(--gold-light);} 
+
+.checkout-form {margin-top: 1.2rem;}               
+.checkout-form h3 {font-family: 'Playfair Display', serif; 
+  font-size: 1.1rem;                               
+  margin-bottom: 1rem;                             
+  color: var(--gold);}                             
+.form-group {margin-bottom: .9rem;}                
+.form-group label {font-size: .75rem;              
+  color: var(--muted);                             
+  display: block;                                  
+  margin-bottom: .3rem;                            
+  text-transform: uppercase;                       
+  letter-spacing: .05em;}                          
+.form-group input, .form-group select {width: 100%;    
+  background: var(--bg);                           
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 7px;                              
+  padding: .5rem .8rem;                            
+  color: var(--cream);                             
+  font-size: .85rem;                               
+  font-family: 'DM Sans', sans-serif;}             
+.form-group input:focus, .form-group select:focus {outline: none;    
+  border-color: var(--gold);}                      
+.form-row {display: grid;                          
+  grid-template-columns: 1fr 1fr;                  
+  gap: .8rem;}                                     
+.btn-place-order {width: 100%;                     
+  margin-top: 1rem;                                
+  padding: .85rem;                                 
+  background: var(--gold);                         
+  color: #fff;                                   
+  border: none;                                    
+  border-radius: 10px;                             
+  font-weight: 600;                                
+  font-size: 1rem;                                 
+  cursor: pointer;                                 
+  font-family: 'Playfair Display', serif;          
+  transition: .2s;}                                
+.btn-place-order:hover {background: var(--gold-light);}      
+.empty-state {text-align: center;                  
+  padding: 3rem 1rem;                              
+  color: var(--muted);}                            
+.empty-state i {font-size: 3rem;                   
+  display: block;                                  
+  margin-bottom: 1rem;                             
+  color: var(--border);}                           
+
+.order-item {padding: 1rem;                        
+  background: var(--bg2);                          
+  border-radius: 10px;                             
+  margin-bottom: .8rem;                            
+  border: 1.5px solid var(--border-soft);}         
+.order-item h4 {font-size: .9rem;                  
+  font-weight: 500;                                
+  color: var(--cream);}                            
+.order-item .order-meta {display: flex;            
+  justify-content: space-between;                  
+  margin-top: .5rem;                               
+  font-size: .78rem;                               
+  color: var(--muted);}                            
+.status {padding: .2rem .6rem;                     
+  border-radius: 50px;                             
+  font-size: .7rem;                                
+  font-weight: 600;}                               
+
+.status.delivered {background: rgba(58,122,74,.12); 
+  color: var(--green);}                            
+.status.shipping {background: rgba(139,94,42,.12); 
+  color: var(--gold);}                             
+.status.pending {background: rgba(181,52,31,.12); 
+  color: var(--red);}                              
+
+.fav-grid {display: grid;                          
+  grid-template-columns: 1fr 1fr;                  
+  gap: .8rem;}                                   
+.fav-card {background: var(--bg2);                 
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 12px;                             
+  overflow: hidden;                                
+  cursor: pointer;                                 
+  transition: .2s;}                              
+.fav-card:hover {border-color: var(--gold-pale);   
+  box-shadow: var(--shadow);}                      
+.fav-cover {width: 100%;                           
+  aspect-ratio: .72;                               
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  font-size: 1.8rem;                               
+  overflow: hidden;                                
+  position: relative;}                             
+.fav-cover img {position: absolute;                
+  inset: 0;                                        
+  width: 100%;                                     
+  height: 100%;                                    
+  object-fit: cover;}                              
+.fav-info {padding: .5rem .6rem .6rem;}            
+.fav-info h3 {font-size: .75rem;                   
+  font-weight: 500;                                
+  white-space: nowrap;                             
+  overflow: hidden;                                
+  text-overflow: ellipsis;                         
+  color: var(--cream);}                            
+.fav-info .fav-author {font-size: .68rem;          
+  color: var(--muted);}                            
+.fav-info .fav-price {font-size: .82rem;           
+  font-weight: 600;                                
+  color: var(--gold);                              
+  margin-top: .2rem;}                              
+.fav-actions {display: flex;                       
+  gap: .35rem;                                     
+  padding: .35rem .5rem .55rem;}                   
+.fav-actions button {flex: 1;                      
+  padding: .35rem;                                 
+  border-radius: 6px;                              
+  border: none;                                    
+  cursor: pointer;                                 
+  font-size: .7rem;                                
+  transition: .15s;                               
+  font-family: 'DM Sans', sans-serif;}             
+
+  .modal-overlay {position: fixed;                 
+  inset: 0;                                        
+  background: rgba(50,35,15,.55);                
+  z-index: 400;                                    
+  display: none;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  padding: 2rem;}                                  
+.modal-overlay.open {display: flex;}               
+.book-modal {background: #fff;                   
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 18px;                             
+  width: min(580px, 100%);                         
+  max-height: 90vh;                                
+  overflow-y: auto;                                
+  animation: modalIn .22s ease;                    
+  box-shadow: var(--shadow-lg);}                   
+@keyframes modalIn {
+  from {
+    opacity: 0;                                    
+    transform: scale(.96);                         
+  }
+  to {
+    opacity: 1;                                    
+    transform: scale(1);}}                         
+
+.modal-top {display: flex;                         
+  gap: 1.5rem;                                    
+  padding: 1.8rem 1.8rem 1rem;}                    
+.modal-cover {width: 110px;                        
+  min-width: 110px;                                
+  height: 160px;                                   
+  border-radius: 10px;                             
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  font-size: 3.5rem;                               
+  flex-shrink: 0;                                  
+  border: 1.5px solid var(--border-soft);          
+  overflow: hidden;                                
+  position: relative;}                             
+
+.modal-cover img {position: absolute;              
+  inset: 0;                                        
+  width: 100%;                                     
+  height: 100%;                                    
+  object-fit: cover;}                              
+.modal-cover .emoji-big {position: relative;       
+  z-index: 1;}                                     
+.modal-meta {flex: 1;}                             
+.modal-meta h2 {font-family: 'Playfair Display', serif; 
+  font-size: 1.4rem;                               
+  line-height: 1.2;                                
+  margin-bottom: .4rem;                            
+  color: var(--cream);}                            
+.modal-meta .modal-author {color: var(--muted);    
+  font-size: .88rem;                               
+  margin-bottom: .3rem;}                           
+.modal-meta .modal-cat {display: inline-block;     
+  background: var(--amber-dim);                    
+  color: var(--gold);                              
+  border: 1.5px solid rgba(139,94,42,.20);       
+  font-size: .72rem;                               
+  padding: .18rem .6rem;                           
+  border-radius: 50px;                             
+  margin-bottom: .6rem;                            
+  letter-spacing: .04em;}                          
+.modal-meta .modal-publisher {font-size: .78rem;   
+  color: var(--muted);                             
+  margin-bottom: .5rem;}                           
+.modal-meta .modal-stars {color: var(--gold-pale); 
+  font-size: .85rem;}                              
+.modal-meta .modal-price {font-size: 1.2rem;       
+  font-weight: 700;                                
+  color: var(--gold);                              
+  margin-top: .5rem;}                              
+.modal-meta .modal-price s {font-size: .85rem;     
+  font-weight: 400;                                
+  color: var(--muted);                             
+  margin-left: .4rem;}                             
+.modal-body {padding: 0 1.8rem 1.8rem;}            
+.modal-divider {border: none;                      
+  border-top: 1px solid var(--border-soft);        
+  margin: .8rem 0 1rem;}                           
+.modal-body h4 {font-size: .78rem;                 
+  color: var(--gold);                              
+  text-transform: uppercase;                       
+  letter-spacing: .08em;                           
+  margin-bottom: .5rem;}                           
+.modal-body p {font-size: .87rem;                  
+  color: var(--cream-soft);                        
+  line-height: 1.7;}                               
+.modal-info-row {display: flex;                    
+  gap: 1rem;                                      
+  flex-wrap: wrap;                                 
+  margin-bottom: 1rem;}                            
+.modal-info-pill {background: var(--bg2);          
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 7px;                              
+  padding: .35rem .7rem;                           
+  font-size: .78rem;                               
+  display: flex;                                   
+  gap: .4rem;                                     
+  align-items: center;                             
+  color: var(--cream-soft);}                       
+.modal-info-pill i {color: var(--gold);            
+  font-size: .72rem;}                              
+.modal-actions {display: flex;                     
+  gap: .7rem;                                     
+  margin-top: 1.2rem;}                             
+.modal-btn-cart {flex: 1;                          
+  padding: .7rem;                                  
+  background: var(--gold);                         
+  color: #fff;                                   
+  border: none;                                    
+  border-radius: 9px;                              
+  font-weight: 600;                                
+  cursor: pointer;                                 
+  font-size: .9rem;                                
+  transition: .2s;                                 
+  font-family: 'DM Sans', sans-serif;}             
+.modal-btn-cart:hover {background: var(--gold-light);} 
+.modal-btn-fav {padding: .7rem 1rem;               
+  background: var(--bg);                           
+  border: 1.5px solid var(--border-soft);          
+  border-radius: 9px;                              
+  cursor: pointer;                                 
+  font-size: 1.1rem;                               
+  transition: .2s;                                
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;                         
+  min-width: 44px;}                                
+.modal-btn-fav:hover {border-color: #e74c3c;     
+  background: #fff0f0;}                          
+.modal-btn-fav.liked {border-color: #e74c3c !important; 
+  background: #fff0f0 !important;}               
+.modal-close {position: absolute;                  
+  top: 1rem;                                       
+  right: 1rem;                                     
+  background: var(--bg);                           
+  border: none;                                    
+  color: var(--muted);                             
+  font-size: 1rem;                                 
+  cursor: pointer;                                 
+  transition: .2s;                               
+  width: 32px;                                     
+  height: 32px;                                    
+  border-radius: 50%;                              
+  display: flex;                                   
+  align-items: center;                             
+  justify-content: center;}                        
+.modal-close:hover {color: var(--cream);           
+  background: var(--surface);}                     
+.book-modal-wrap {position: relative;}             
+
+.contact-section {                                 
+  background: linear-gradient(135deg, #3a2510, #5a3a1a);
+  border-top: 1px solid rgba(255, 255, 255, .1); 
+  padding: 3rem 2rem 2rem;                         
+  margin-top: 4rem;}                               
+.contact-inner {max-width: 1500px;                 
+  margin: auto;                                    
+  display: grid;                                   
+
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;}                                    
+.contact-brand .logo-text {font-family: 'Playfair Display', serif; 
+  font-size: 1.4rem;                               
+  color: var(--gold-pale);                         
+  margin-bottom: .8rem;}                           
+.contact-brand p {font-size: .85rem;               
+  color: rgba(255, 255, 255, .55);               
+  line-height: 1.7;}                               
+.contact-col h4 {font-size: .78rem;                
+  color: var(--gold-pale);                         
+  text-transform: uppercase;                       
+  letter-spacing: .08em;                           
+  margin-bottom: 1rem;}                            
+.contact-col ul {list-style: none;}                
+.contact-col ul li {margin-bottom: .6rem;          
+  font-size: .83rem;                               
+  color: rgba(255, 255, 255, .55);}              
+.contact-col ul li i {margin-right: .4rem;         
+  width: 14px;}                                    
+.footer-bottom {max-width: 1500px;                 
+  margin: 1.5rem auto 0;                           
+  padding-top: 1.2rem;                             
+  border-top: 1px solid rgba(255, 255, 255, .1); 
+  display: flex;                                   
+  justify-content: space-between;                  
+  font-size: .78rem;                               
+  color: rgba(255, 255, 255, .4);}               
+
+.toast {position: fixed;                           
+  bottom: 2rem;                                    
+  left: 50%;                                       
+
+  transform: translateX(-50%) translateY(100px);
+  background: #fff;                              
+  border: 1.5px solid var(--border);               
+  border-radius: 50px;                             
+  padding: .7rem 1.4rem;                           
+  font-size: .85rem;                               
+  z-index: 600;                                    
+  display: flex;                                   
+  align-items: center;                             
+  gap: .6rem;                                    
+  transition: .3s;                                
+  opacity: 0;                                      
+  pointer-events: none;                            
+  box-shadow: var(--shadow-lg);                    
+  color: var(--cream);}                            
+.toast.show {                                      
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;}                                     
+.toast i {color: var(--gold);}                     
+
+.section-divider {max-width: 1500px;               
+  margin: 0 auto;                                  
+  padding: 0 2rem;}                                
+.section-divider hr {border: none;                 
+  border-top: 1px solid var(--border-soft);}       
+
+</style>                                           
+</head>
+<body>
+
+<nav>                                                                   
+  <div class="nav-inner">                                                 
+    <div class="logo-group">                       
+      <a class="logo" onclick="showPage('home')" title="Ana Sayfaya Dön">                                          
+        <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">       
+          <rect width="48" height="48" rx="10" fill="#8b5e2a"/>                                          
+          <path d="M24 12 C18 12 12 14 12 18 L12 36 C12 36 18 33 24 33 C30 33 36 36 36 36 L36 18 C36 14 30 12 24 12Z" fill="none" stroke="#f5f0e8" stroke-width="2.2" stroke-linejoin="round"/>       
+          <line x1="24" y1="12" x2="24" y2="33" stroke="#f5f0e8" stroke-width="1.8"/>                   
+          <path d="M16 20 C18 19 21 19 23 20" stroke="#c9975a" stroke-width="1.5" stroke-linecap="round"/>   
+          <path d="M16 24 C18 23 21 23 23 24" stroke="#c9975a" stroke-width="1.5" stroke-linecap="round"/>   
+          <path d="M25 20 C27 19 30 19 32 20" stroke="#c9975a" stroke-width="1.5" stroke-linecap="round"/>   
+          <path d="M25 24 C27 23 30 23 32 24" stroke="#c9975a" stroke-width="1.5" stroke-linecap="round"/>     
+        </svg>
+        Sahaf <span>&amp;</span> Co.    
+      </a>
+                                                                                        
+      <button class="btn-archive-nav" onclick="showPage('archive')">    
+        <i class="fas fa-book-open"></i> <span>Arşiv</span>            
+      </button>
+    </div>
+
+    <div class="search-wrap">     
+      <div class="search-bar">      
+        <input type="text" 
+        placeholder="Kitap, yazar, ISBN ara..." id="searchInput" oninput="liveSearch()"onfocus="liveSearch()" autocomplete="off">  
+        <i class="fas fa-search"></i>   
+      </div>
+      <div class="search-results-bar" id="searchResultsBar"></div> 
+    </div>
+
+    <div class="nav-right">     
+      <div class="notif-wrapper"> 
+        <button class="nav-btn" onclick="toggleNotif()" title="Bildirimler"> 
+          <i class="fas fa-bell"></i>   
+          <span class="badge notif-badge" id="notifBadge" style="display:none">0</span>    
+        </button>
+        <div class="notif-panel" id="notifPanel">  
+          <div class="notif-header"><i class="fas fa-bell"></i> Bildirimler</div>   
+          <div id="notifList"></div>    
+        </div>
+      </div>
+      <button class="nav-btn" onclick="openPanel('fav')" title="Favorilerim"><i class="fas fa-heart"></i><span class="badge" id="favBadge">0</span></button>   <!--3 üde yanda açılır bu sayede-->
+      <button class="nav-btn" onclick="openPanel('cart')" title="Sepetim"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>   
+      <button class="nav-btn" onclick="openPanel('orders')" title="Siparişlerim"><i class="fas fa-box"></i></button>  
+    </div>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">    
+
+  <div class="hero">   
+    <div class="hero-text">  
+      <h1>Bir Kitap <em>Bin Dünya</em> Açar Önünüzde</h1>   
+      <p>Türkiye'nin en geniş kitap koleksiyonunda en iyi fiyatlar, hızlı kargo ve özenli seçkilerle sizi bekliyoruz.</p>   
+      <button class="btn-primary" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">     
+        <i class="fas fa-book-open"></i> Keşfet    
+      </button>
+    </div>
+  </div>
+
+  <div class="section" id="popular">    
+    <div class="section-head">      
+      <h2>Popüler <span>Kitaplar</span></h2>    
+      <div class="see-all" onclick="showPage('archive')">Tümünü Gör <i class="fas fa-arrow-right"></i></div>   <!---->
+    </div>
+    <div class="books-grid" id="popularGrid"></div>   
+  </div>
+<div class="section-divider" style="margin:0 auto;max-width:1500px;padding:0 2rem"><hr></div>    
+  <div class="section">
+    <div class="section-head">
+      <h2>Sizin İçin <span>Seçtiklerimiz</span></h2>
+      <div class="see-all" onclick="showPage('archive')">Tümünü Gör <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="books-grid" id="picksGrid"></div>
+  </div>
+<div class="section-divider" style="margin:0 auto;max-width:1500px;padding:0 2rem"><hr></div>
+  <div class="section">
+    <div class="section-head">
+      <h2>Yeni <span>Gelenler</span></h2>
+      <div class="see-all" onclick="showPage('archive')">Tümünü Gör <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="books-grid" id="newGrid"></div>
+  </div>
+
+  <footer class="contact-section">      
+    <div class="contact-inner">       
+      <div class="contact-brand">    
+        <div class="logo-text">Sahaf &amp; Co.</div>   
+        <p>Kitap severlerin buluşma noktası. 2008'den beri 2 milyondan fazla okuyucuya hizmet veriyoruz.</p>    
+      </div>
+      <div class="contact-col">    
+        <h4>Müşteri Hizmetleri</h4>    
+        <ul>  
+          <li>Sık Sorulan Sorular</li>
+          <li>Kargo &amp; Teslimat</li>
+          <li>İade &amp; Değişim</li>
+          <li>Gizlilik Politikası</li>
+        </ul>
+      </div>
+      <div class="contact-col">    
+        <h4>İletişim</h4>   
+        <ul>
+          <li><i class="fas fa-phone"></i> 0850 123 45 67</li>    
+          <li><i class="fas fa-envelope"></i> info@sahafco.com</li>   
+          <li><i class="fas fa-map-marker-alt"></i> Beyoğlu, İstanbul</li>
+          <li><i class="fas fa-clock"></i> 09:00 – 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">    
+      <span>© 2025 Sahaf &amp; Co. Tüm hakları saklıdır.</span>  
+      <span>🔒 Güvenli Ödeme</span>    
+    </div>
+  </footer>
+</div>
+
+<div class="page" id="page-archive">  
+  <div class="archive-page-header">   
+    <div class="archive-page-header-inner">  
+      <button class="archive-back" onclick="showPage('home')">    
+        <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön    
+      </button> 
+      <h1>Kitap Arşivi</h1>
+      <p id="archiveCount">50 kitap · Filtrele, keşfet, sepete ekle</p>   
+    </div>
+  </div>
+  <div class="archive-page-body">  
+    <div class="archive-layout">    
+      <div class="filter-box">    
+        <h3><i class="fas fa-sliders-h"></i> Filtrele</h3>  
+        <div class="filter-group">  
+          <label>Kategoriye Göre</label>  
+          <select id="filterCat" onchange="filterBooks()">  
+            <option value="">Tüm Kategoriler</option>
+            <option>Roman</option><option>Bilim</option><option>Tarih</option><option>Felsefe</option><option>Şiir</option><option>Çocuk</option><option>Kişisel Gelişim</option>    
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Yazara Göre</label>
+          <select id="filterAuthor" onchange="filterBooks()">
+            <option value="">Tüm Yazarlar</option>
+            <option>Orhan Pamuk</option><option>Haruki Murakami</option><option>Dostoevski</option><option>Gabriel García Márquez</option><option>Yuval Noah Harari</option><option>Umberto Eco</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Yayın Evine Göre</label>
+          <select id="filterPublisher" onchange="filterBooks()">
+            <option value="">Tüm Yayınevleri</option>
+            <option>YKY</option><option>İletişim</option><option>Can</option><option>Metis</option><option>Pegasus</option><option>İthaki</option><option>İş Bankası</option><option>Kolektif</option><option>TÜBİTAK</option><option>Epsilon</option><option>Everest</option><option>İnkılap</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sıralama</label>
+          <select id="sortBy" onchange="filterBooks()">  
+            <option value="pop">Popülerlik</option>   
+            <option value="price_asc">Fiyat (Artan)</option>  
+            <option value="price_desc">Fiyat (Azalan)</option>  
+            <option value="name">İsim (A-Z)</option>  
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Özellikler</label>
+          <div class="check-list">  
+            <label><input type="checkbox" id="fIndirim" onchange="filterBooks()"> İndirimli</label>  
+            <label><input type="checkbox" id="fYeni" onchange="filterBooks()"> Yeni Gelen</label>  
+            <label><input type="checkbox" id="fStok" onchange="filterBooks()"> Stokta Var</label>   
+          </div>
+        </div>
+        <button class="filter-apply" onclick="resetFilters()"><i class="fas fa-undo"></i> Sıfırla</button>  
+      </div>
+      <div id="archiveGrid" class="archive-grid"></div>  
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-search">   
+  <div class="search-page">  
+    <div class="search-page-bar-wrap">   
+      <i class="fas fa-search search-page-icon"></i>    
+      <input class="search-page-input" id="searchPageInput" placeholder="Kitap, yazar ara..." oninput="searchPageSearch()" autocomplete="off">    
+      <button style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem" onclick="showPage('home')"><i class="fas fa-times"></i> Kapat</button> 
+    </div>
+    <div id="searchResultsGrid" class="search-results-grid"></div>   
+    <div id="searchPageEmpty" class="search-page-empty" style="display:none">  
+      <i class="fas fa-search"></i>  
+      <p>Arama sonucu bulunamadı.</p>   
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay" id="cartOverlay" onclick="closePanel(event,'cartOverlay')">  
+  <div class="side-panel">   
+    <div class="panel-header">   
+      <h2>Sepetim</h2>   
+      <button class="close-btn" onclick="document.getElementById('cartOverlay').classList.remove('open')"><i class="fas fa-times"></i></button>    
+    </div>
+    <div id="cartItems"></div>  
+    <div id="cartFooter"></div>   
+  </div>
+</div>
+
+<div class="overlay" id="favOverlay" onclick="closePanel(event,'favOverlay')">   
+  <div class="side-panel">
+    <div class="panel-header">
+      <h2>Favorilerim</h2>
+      <button class="close-btn" onclick="document.getElementById('favOverlay').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="favItems"></div>  
+  </div>
+</div>
+
+<div class="overlay" id="ordersOverlay" onclick="closePanel(event,'ordersOverlay')">   
+  <div class="side-panel">
+    <div class="panel-header">
+      <h2>Siparişlerim</h2>
+      <button class="close-btn" onclick="document.getElementById('ordersOverlay').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="orderItems"></div>  
+  </div>
+</div>
+
+<div class="overlay" id="checkoutOverlay" onclick="closePanel(event,'checkoutOverlay')">
+  <div class="side-panel">
+    <div class="panel-header">
+      <h2>Ödeme</h2>
+      <button class="close-btn" onclick="closeCheckout()"><i class="fas fa-times"></i></button>  
+    </div>
+    <div id="checkoutContent"></div> 
+  </div>
+</div>
+
+<div class="modal-overlay" id="bookModal" onclick="if(event.target===this)closeBookModal()">  
+  <div class="book-modal"> 
+    <div class="book-modal-wrap">   
+      <button class="modal-close" onclick="closeBookModal()"><i class="fas fa-times"></i></button>  
+      <div id="bookModalContent"></div> 
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>   
+
+<script>
+const BOOKS = [   
+
+  {id:1, title:"Kar", author:"Orhan Pamuk", cat:"Roman", publisher:"YKY", price:89, oldPrice:120, emoji:"❄️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780571218004-L.jpg",
+   pages:426, year:2002, summary:"Türkiye'nin doğusundaki Kars'a dönen şair Ka, karla kaplanan şehirde siyasi karmaşa, aşk ve kimlik arayışıyla yüzleşir."},
+  {id:2, title:"Yüzyıllık Yalnızlık", author:"Gabriel García Márquez", cat:"Roman", publisher:"Can", price:98, oldPrice:130, emoji:"🌿", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780060883287-L.jpg",
+   pages:422, year:1967, summary:"Macondo kasabasında yedi kuşak boyunca süregelen Buendía ailesinin destansı hikâyesi; büyülü gerçekçiliğin zirvesi."},
+  {id:3, title:"Suç ve Ceza", author:"Fyodor Dostoyevski", cat:"Roman", publisher:"İş Bankası", price:75, oldPrice:null, emoji:"⚖️", stars:5, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780140449136-L.jpg",
+   pages:671, year:1866, summary:"Yoksul eski öğrenci Raskolnikov'un işlediği cinayet sonrası yaşadığı ruhsal çöküşü ve vicdan azabını inceleyen psikolojik başyapıt."},
+  {id:4, title:"Dönüşüm", author:"Franz Kafka", cat:"Roman", publisher:"Can", price:45, oldPrice:60, emoji:"🪲", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780142437650-L.jpg",
+   pages:201, year:1915, summary:"Bir sabah dev bir böceğe dönüşen Gregor Samsa'nın aile ve toplum karşısındaki çaresizliğini anlatan varoluşçu klasik."},
+  {id:5, title:"Uçurtma Avcısı", author:"Khaled Hosseini", cat:"Roman", publisher:"Everest", price:79, oldPrice:null, emoji:"🪁", stars:5, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781594480003-L.jpg",
+   pages:371, year:2003, summary:"Afganistan'da büyüyen iki çocuğun derin dostluğunu ve ihaneti savaş, suçluluk ve kefaret ekseninde anlatan sarsıcı roman."},
+  {id:7, title:"Yaşamak", author:"Yu Hua", cat:"Roman", publisher:"Can", price:85, oldPrice:110, emoji:"🌅", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781400079759-L.jpg",
+   pages:245, year:1993, summary:"Çin'in çalkantılı yakın tarihinde servetini ve tüm sevdiklerini kaybeden Fugui'nin hayata tutunmasının sarsıcı hikâyesi."},
+  {id:8, title:"Gece Yarısı Kütüphanesi", author:"Matt Haig", cat:"Roman", publisher:"Domingo", price:90, oldPrice:null, emoji:"📚", stars:5, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781786892737-L.jpg",
+   pages:304, year:2020, summary:"Yaşamla ölüm arasındaki sihirli kütüphanede alternatif hayatları deneyimleyen Nora'nın pişmanlıklarıyla yüzleşme hikâyesi."},
+  {id:9, title:"Hamnet", author:"Maggie O'Farrell", cat:"Roman", publisher:"Domingo", price:95, oldPrice:null, emoji:"🕯️", stars:5, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781472223821-L.jpg",
+   pages:384, year:2020, summary:"Shakespeare'in eşinin gözünden oğulları Hamnet'in ölümünün açtığı yarayı ve Hamlet'in doğuşunu anlatan sarsıcı tarihsel roman."},
+  {id:10, title:"1984", author:"George Orwell", cat:"Roman", publisher:"Can", price:72, oldPrice:95, emoji:"👁️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+   pages:328, year:1949, summary:"Her düşüncenin Büyük Birader tarafından izlendiği totaliter distopyada sisteme başkaldıran Winston Smith'in ezilişini anlatan politik başyapıt."},
+  {id:11, title:"Hayvan Çiftliği", author:"George Orwell", cat:"Roman", publisher:"Can", price:55, oldPrice:72, emoji:"🐷", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg",
+   pages:144, year:1945, summary:"İdeal eşitlik hayaliyle başlayan devrimde domuzların zamanla en zalim diktatörlere dönüşmesini anlatan keskin siyasi alegori."},
+  {id:12, title:"On Kişiydiler", author:"Agatha Christie", cat:"Roman", publisher:"Altın Kitaplar", price:68, oldPrice:90, emoji:"🏝️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780062073488-L.jpg",
+   pages:256, year:1939, summary:"Birbirini tanımayan on kişinin ıssız bir adaya davet edildikten sonra teker teker öldürüldüğü kusursuz kurgulanmış polisiye klasiği."},
+  {id:13, title:"Doğu Ekspresinde Cinayet", author:"Agatha Christie", cat:"Roman", publisher:"Altın Kitaplar", price:72, oldPrice:95, emoji:"🚂", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780062073501-L.jpg",
+   pages:288, year:1934, summary:"Karlarda mahsur kalan lüks trende işlenen cinayeti araştıran Hercule Poirot'nun şaşırtıcı gerçeği ortaya çıkardığı polisiye klasiği."},
+  {id:14, title:"Sessiz Hasta", author:"Alex Michaelides", cat:"Roman", publisher:"Domingo", price:85, oldPrice:110, emoji:"🖼️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg",
+   pages:336, year:2019, summary:"Kocasını öldürdükten sonra konuşmamayı seçen ressam Alicia'nın gizemini çözmeye çalışan psikoterapistin şoke edici yolculuğu."},
+  {id:15, title:"İnsanlığımı Yitirirken", author:"Osamu Dazai", cat:"Roman", publisher:"İthaki", price:68, oldPrice:88, emoji:"🌧️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780811204811-L.jpg",
+   pages:176, year:1948, summary:"İnsan doğasını kavrayamayan Yozo'nun sahte neşe maskesi ardında alkol sarmalında insan olma vasfını kaybedişini anlatan Dazai başyapıtı."},
+  {id:16, title:"Simyacı", author:"Paulo Coelho", cat:"Roman", publisher:"Can", price:65, oldPrice:85, emoji:"⭐", stars:4, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+   pages:184, year:1988, summary:"İspanyol çoban Santiago'nun hazine arayışında asıl hazinenin kendi ruhsal yolculuğu olduğunu keşfettiği felsefi masal."},
+  {id:17, title:"Yabancı", author:"Albert Camus", cat:"Roman", publisher:"Can", price:55, oldPrice:72, emoji:"🏖️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780679720201-L.jpg",
+   pages:159, year:1942, summary:"Hayata derin kayıtsızlık besleyen Meursault'nun cinayeti sonrası duygusuzluğu nedeniyle ölüme mahkûm edilmesini anlatan varoluşçuluğun başyapıtı."},
+
+  {id:19, title:"Sapiens", author:"Yuval Noah Harari", cat:"Tarih", publisher:"Kolektif", price:120, oldPrice:160, emoji:"🦴", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+   pages:443, year:2011, summary:"İnsanlığın taş devrinden dijital çağa uzanan yolculuğunu ekonomi, din, bilim ve dil ekseninde çarpıcı bir şekilde anlatan devrimci tarih kitabı."},
+  {id:21, title:"Savaş Sanatı", author:"Sun Tzu", cat:"Tarih", publisher:"Türkiye İş Bankası", price:55, oldPrice:70, emoji:"🗺️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781599869773-L.jpg",
+   pages:273, year:-500, summary:"Binlerce yıldır strateji ve liderlik konusunda başvurulan kaynak; savaş alanından iş dünyasına kadar uygulanan evrensel ilkeler."},
+
+  {id:23, title:"Cosmos", author:"Carl Sagan", cat:"Bilim", publisher:"TÜBİTAK", price:135, oldPrice:180, emoji:"🔭", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780345539434-L.jpg",
+   pages:365, year:1980, summary:"Evrenin kökeninden yaşamın sırlarına uzanan büyüleyici keşif yolculuğu; astronomi ve bilim tarihinin en etkileyici anlatılarından biri."},
+  {id:24, title:"Dune", author:"Frank Herbert", cat:"Bilim", publisher:"İthaki", price:145, oldPrice:200, emoji:"🏜️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg",
+   pages:412, year:1965, summary:"Çöl gezegeni Arrakis'te geçen epik bilim kurgu destanı; ekoloji, din, siyaset ve insan doğasını derinlemesine işler."},
+  {id:25, title:"Acelesi Olanlar İçin Astrofizik", author:"Neil deGrasse Tyson", cat:"Bilim", publisher:"Kolektif", price:85, oldPrice:110, emoji:"🌌", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780393609219-L.jpg",
+   pages:224, year:2017, summary:"Büyük Patlama'dan kara deliklere kadar evrenin sırlarını anlaşılır ve esprili bir dille özetleyen kozmik rehber."},
+
+  {id:29, title:"Düşünceler", author:"Marcus Aurelius", cat:"Felsefe", publisher:"İş Bankası", price:70, oldPrice:null, emoji:"🏛️", stars:5, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780812968255-L.jpg",
+   pages:254, year:180, summary:"Roma imparatorunun kendisi için kaleme aldığı bu kişisel notlar, Stoacı felsefeyi en saf biçimde aktaran ölümsüz bir rehber."},
+  {id:30, title:"Sofie'nin Dünyası", author:"Jostein Gaarder", cat:"Felsefe", publisher:"Pan", price:78, oldPrice:100, emoji:"🔮", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780374530716-L.jpg",
+   pages:512, year:1991, summary:"14 yaşındaki Sofie'nin gizemli filozofun rehberliğinde Antik Yunan'dan günümüze felsefe tarihini keşfettiği roman."},
+  {id:31, title:"Siddhartha", author:"Hermann Hesse", cat:"Felsefe", publisher:"İş Bankası", price:65, oldPrice:null, emoji:"🧘", stars:4, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780553208849-L.jpg",
+   pages:152, year:1922, summary:"Brahman oğlu Siddhartha'nın aydınlanmaya ulaşma yolculuğunu anlatan, Doğu felsefesini Batı edebiyatıyla buluşturan mistik roman."},
+  {id:32, title:"Pandora'nın Kutusu", author:"Yunan Mitolojisi", cat:"Felsefe", publisher:"İthaki", price:42, oldPrice:55, emoji:"📦", stars:4, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9786053759393-L.jpg",
+   pages:96, year:2022, summary:"Zeus'un dünyaya gönderdiği Pandora'nın yasaklı kutuyu açmasıyla kötülüklerin yeryüzüne yayılmasını ve dipte yalnızca umudun kalmasını anlatan kadim mit."},
+
+  {id:33, title:"Kısasa Kısas", author:"William Shakespeare", cat:"Şiir", publisher:"İş Kültür", price:45, oldPrice:60, emoji:"🎭", stars:4, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780743484916-L.jpg",
+   pages:128, year:1623, summary:"Viyana'da ikiyüzlülüğü, adaleti ve gücün yozlaştırıcı doğasını merhamet ekseninde sorgulayan klasik Shakespeare oyunu."},
+
+  {id:35, title:"Küçük Prens", author:"Antoine de Saint-Exupéry", cat:"Çocuk", publisher:"Epsilon", price:55, oldPrice:70, emoji:"🌍", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg",
+   pages:96, year:1943, summary:"Çölde mahsur kalan pilotun uzak asteroidten gelen küçük prensle kurduğu dostluk üzerinden sevgi ve aidiyet değerlerini işleyen evrensel masal."},
+  {id:36, title:"Harry Potter ve Felsefe Taşı", author:"J.K. Rowling", cat:"Çocuk", publisher:"YKY", price:85, oldPrice:110, emoji:"⚗️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780439708180-L.jpg",
+   pages:309, year:1997, summary:"Yetimhanede büyüyen Harry Potter'ın büyücülük okuluna kabul edilmesiyle iyi ve kötü arasındaki mücadeleye sürüklenen destansı macera serisi."},
+  {id:37, title:"Hobbit", author:"J.R.R. Tolkien", cat:"Çocuk", publisher:"Metis", price:78, oldPrice:98, emoji:"🧙", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+   pages:310, year:1937, summary:"Hobbit Bilbo Baggins'in büyücü Gandalf ve cüceler topluluğuyla ejderhanın hazinesini geri almak için çıktığı destansı yolculuk."},
+  {id:38, title:"Charlie'nin Çikolata Fabrikası", author:"Roald Dahl", cat:"Çocuk", publisher:"YKY", price:65, oldPrice:85, emoji:"🍫", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780142410318-L.jpg",
+   pages:176, year:1964, summary:"Yoksul ama iyi kalpli Charlie'nin altın bilet bularak Willy Wonka'nın fabrikasında dürüstlüğüyle varisi olan fantastik hikâye."},
+  {id:39, title:"Bunun Adı Findel", author:"Andrew Clements", cat:"Çocuk", publisher:"Pegasus", price:45, oldPrice:60, emoji:"✏️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780689818769-L.jpg",
+   pages:112, year:1996, summary:"Yaratıcı öğrenci Nick'in kaleme 'findel' adını vererek başlattığı ve tüm ülkeye yayılan eğlenceli sözcük hareketinin sevimli hikâyesi."},
+  {id:40, title:"Naruto 60. Cilt", author:"Masashi Kishimoto", cat:"Çocuk", publisher:"Gerekli Şeyler", price:65, oldPrice:null, emoji:"🌀", stars:5, isNew:true, isSale:false, inStock:true,
+   img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWgC0ZVB7jY2QxEzqJqgsdN_78qpcj75yE2w&s",
+   pages:192, year:2013, summary:"Dördüncü Şinobi Savaşı'nda Naruto'nun Kurama ile bağ kurarak savaşın gidişatını değiştiren güce uyanmasını anlatan manga cildi."},
+
+  {id:41, title:"Atomik Alışkanlıklar", author:"James Clear", cat:"Kişisel Gelişim", publisher:"İnkılap", price:89, oldPrice:115, emoji:"⚛️", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+   pages:320, year:2018, summary:"Küçük değişimlerin büyük sonuçlara nasıl dönüştüğünü anlatan, dünyanın en çok okunan kişisel gelişim kitaplarından biri."},
+
+  {id:45, title:"Otomatik Portakal", author:"Anthony Burgess", cat:"Roman", publisher:"İş Bankası", price:78, oldPrice:100, emoji:"🍊", stars:4, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780393312836-L.jpg",
+   pages:256, year:1962, summary:"Şiddet bağımlısı genç Alex'in zorla iyileştirilmesini anlatırken özgür iradenin ahlaki değerini sorgulayan distopik klasik."},
+  {id:46, title:"Martin Eden", author:"Jack London", cat:"Roman", publisher:"İş Bankası", price:82, oldPrice:105, emoji:"⚓", stars:5, isNew:false, isSale:true, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9780140187724-L.jpg",
+   pages:411, year:1909, summary:"Azimle kendini yetiştirerek ünlü yazar olan ancak burjuva ikiyüzlülüğüyle yüzleşip hiçliğe sürüklenen genç denizcinin trajik hikâyesi."},
+  {id:47, title:"İnsanlar", author:"Matt Haig", cat:"Roman", publisher:"Domingo", price:78, oldPrice:null, emoji:"👽", stars:4, isNew:false, isSale:false, inStock:true,
+   img:"https://covers.openlibrary.org/b/isbn/9781476730592-L.jpg",
+   pages:304, year:2013, summary:"Profesörün bedenini ele geçiren uzaylının insan ilişkilerini keşfederek kendi türüne ihanet pahasına insanlaşmasını anlatan hem komik hem dokunaklı hikâye."},
+
+  {id:48, title:"Balıkçı ve Oğlu", author:"Zülfü Livaneli", cat:"Roman", publisher:"Doğan Kitap", price:98, oldPrice:null, emoji:"🎣", stars:5, isNew:true, isSale:false, inStock:true,
+   img:"https://i.dr.com.tr/cache/600x600-0/originals/0001921956001-1.jpg",
+   pages:280, year:2025, summary:"Çocuklarını kaybetmiş balıkçı çiftin mülteci trajedisi ardından sağ kalan bebeği sahiplenmesiyle göçmen krizini ve ekolojik yıkımı sergileyen roman."},
+];
+
+const ORDERS_STATIC=[   
+  {id:"#SP2841",title:"Sapiens + Homo Deus",date:"12 Mayıs 2025",total:"230 ₺",status:"delivered"},
+  {id:"#SP2790",title:"Kar",date:"3 Mayıs 2025",total:"89 ₺",status:"shipping"},
+  {id:"#SP2731",title:"Dune",date:"28 Nisan 2025",total:"145 ₺",status:"pending"},
+];
+
+let cart=[],favs=[],filteredBooks=[...BOOKS];
+let notifications=[],userOrders=[...ORDERS_STATIC],notifCount=0;
+
+const POPULAR_IDS=[8,7,10,14,41,19,12,16,1,2,3,24,35,13];
+const PICKS_IDS=[9,15,11,17,18,45,46,42,30,29];
+const NEW_IDS=BOOKS.filter(b=>b.isNew).map(b=>b.id);
+const PICKS_7=PICKS_IDS.slice(0,7);
+const NEW_7=[...new Set([...NEW_IDS,...BOOKS.map(b=>b.id)])].slice(0,7);
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='archive') renderArchive();
+}
+
+const COVER_COLORS=[
+  '#d4c0a0','#b8d4b0','#a8b8d4','#d4c8a0','#d4a8b8','#a8c8d4',
+  '#c8d0a0','#d4b0a8','#a8d4c8','#c8a8d4','#d4d0a8','#a8c0d4'
+];
+function coverColor(id){return COVER_COLORS[id%COVER_COLORS.length]}
+
+function coverHtml(b){
+  if(b.img){
+    return `<img src="${b.img}" alt="${b.title}" onload="this.style.opacity=1;this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.fontSize='3rem'" style="opacity:0;transition:opacity .4s"><span class="emoji-fallback" style="position:absolute;z-index:0;font-size:2.5rem">${b.emoji}</span>`;
+  }
+  return `<span class="emoji-fallback" style="font-size:2.5rem">${b.emoji}</span>`;
+}
+
+function bookCard(b){
+  const inFav=favs.includes(b.id);
+  return `<div class="book-card" onclick="openBookModal(${b.id})">
+    ${b.isSale?'<span class="badge-new badge-sale">İNDİRİM</span>':b.isNew?'<span class="badge-new">YENİ</span>':''}
+    <div class="book-cover-img" style="background:${coverColor(b.id)}">${coverHtml(b)}</div>
+    <div class="book-info">
+      <h3>${b.title}</h3>
+      <div class="author">${b.author}</div>
+      <div class="stars">${'★'.repeat(b.stars)}${'☆'.repeat(5-b.stars)}</div>
+      <div class="price">${b.price} ₺${b.oldPrice?`<s>${b.oldPrice} ₺</s>`:''}</div>
+    </div>
+    <div class="book-actions" onclick="event.stopPropagation()">
+      <button class="btn-cart" onclick="addToCart(${b.id})"><i class="fas fa-bag-shopping"></i> Ekle</button>
+      <button class="btn-fav${inFav?' liked':''}" onclick="toggleFav(${b.id})" id="fav-${b.id}">
+        <i class="fa${inFav?'s':'r'} fa-heart" style="color:${inFav?'#e74c3c':'inherit'}"></i>
+      </button>
+    </div>
+  </div>`;
+}
+
+function favCard(b){
+  const inFav=favs.includes(b.id);
+  return `<div class="fav-card" onclick="openBookModal(${b.id})">
+    <div class="fav-cover" style="background:${coverColor(b.id)}">${coverHtml(b)}</div>
+    <div class="fav-info">
+      <h3>${b.title}</h3>
+      <div class="fav-author">${b.author}</div>
+      <div class="fav-price">${b.price} ₺</div>
+    </div>
+    <div class="fav-actions" onclick="event.stopPropagation()">
+      <button class="btn-cart" style="background:var(--gold);color:#fff;font-size:.68rem" onclick="addToCart(${b.id})">Sepete</button>
+      <button class="btn-fav" onclick="toggleFav(${b.id});renderFavs()" style="font-size:.68rem">🗑️</button>
+    </div>
+  </div>`;
+}
+
+function renderGrid(ids,containerId){
+  const unique=[...new Set(ids)].filter(id=>BOOKS.find(b=>b.id===id));
+  document.getElementById(containerId).innerHTML=unique.slice(0,7).map(id=>bookCard(BOOKS.find(b=>b.id===id))).join('');
+}
+function renderArchive(){
+  const html=filteredBooks.map(b=>bookCard(b)).join('');
+  document.getElementById('archiveGrid').innerHTML=html||'<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:3rem">Sonuç bulunamadı.</p>';
+  document.getElementById('archiveCount').textContent=filteredBooks.length+' kitap · Filtrele, keşfet, sepete ekle';
+}
+
+function liveSearch(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const bar=document.getElementById('searchResultsBar');
+  if(!q){bar.classList.remove('visible');bar.innerHTML='';return;}
+  const results=BOOKS.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q));
+  if(!results.length){
+    bar.innerHTML='<div class="search-no-result">Sonuç bulunamadı</div>';
+  } else {
+    bar.innerHTML=results.slice(0,6).map(b=>`
+      <div class="search-result-item" onclick="openBookModal(${b.id});clearSearch()">
+        <div class="sri-cover" style="width:32px;height:46px;border-radius:4px;background:${coverColor(b.id)};flex-shrink:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+          ${b.img?`<img src="${b.img}" alt="${b.title}" onload="this.style.opacity=1;this.nextElementSibling&&(this.nextElementSibling.style.display='none')" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s"><span style="position:relative;z-index:0">${b.emoji}</span>`:`<span>${b.emoji}</span>`}
+        </div>
+        <div class="sri-info">
+          <div class="sri-title">${b.title}</div>
+          <div class="sri-sub">${b.author} · ${b.cat}</div>
+        </div>
+        <span class="sri-price">${b.price} ₺</span>
+      </div>`).join('');
+  }
+  bar.classList.add('visible');
+}
+
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('searchResultsBar').classList.remove('visible');
+  document.getElementById('searchResultsBar').innerHTML='';
+}
+
+document.addEventListener('click',e=>{
+  const wrap=document.querySelector('.search-wrap');
+  if(wrap&&!wrap.contains(e.target)) document.getElementById('searchResultsBar').classList.remove('visible');
+  const p=document.getElementById('notifPanel');
+  const wrapper=document.querySelector('.notif-wrapper');
+  if(p&&wrapper&&!wrapper.contains(e.target)) p.classList.remove('open');
+});
+
+function searchPageSearch(){
+  const q=document.getElementById('searchPageInput').value.trim().toLowerCase();
+  const grid=document.getElementById('searchResultsGrid');
+  const empty=document.getElementById('searchPageEmpty');
+  if(!q){grid.innerHTML='';empty.style.display='none';return;}
+  const results=BOOKS.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q));
+  if(!results.length){grid.innerHTML='';empty.style.display='block';}
+  else{empty.style.display='none';grid.innerHTML=results.map(b=>bookCard(b)).join('');}
+}
+
+function addToCart(id){
+  const existing=cart.find(i=>i.id===id);
+  existing?existing.qty++:cart.push({id,qty:1});
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartBadge').textContent=total;
+  const b=BOOKS.find(x=>x.id===id);
+  pushNotif('fas fa-shopping-bag',`"${b.title}" sepete eklendi.`);
+  showToast('Sepete eklendi! 🛒');
+}
+
+function renderCart(){
+  if(!cart.length){
+    document.getElementById('cartItems').innerHTML='<div class="empty-state"><i class="fas fa-shopping-bag"></i>Sepetiniz boş</div>';
+    document.getElementById('cartFooter').innerHTML='';return;
+  }
+  document.getElementById('cartItems').innerHTML=cart.map(item=>{
+    const b=BOOKS.find(b=>b.id===item.id);
+    return `<div class="cart-item">
+      <div class="cart-item-cover" style="background:${coverColor(b.id)}">${b.emoji}</div>
+      <div class="cart-item-info">
+        <h4>${b.title}</h4><p>${b.author}</p>
+        <div class="cart-item-price">${b.price} ₺</div>
+        <div class="qty-ctrl">
+          <button onclick="changeQty(${b.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${b.id},1)">+</button>
+          <button onclick="removeFromCart(${b.id})" style="margin-left:.5rem;color:var(--red);background:none;border:none;cursor:pointer;font-size:.8rem">Kaldır</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const total=cart.reduce((s,i)=>{const b=BOOKS.find(b=>b.id===i.id);return s+b.price*i.qty;},0);
+  document.getElementById('cartFooter').innerHTML=`
+    <div class="cart-total"><span>Toplam</span><strong>${total} ₺</strong></div>
+    <button class="checkout-btn" onclick="openCheckout()">Ödemeye Geç <i class="fas fa-arrow-right"></i></button>`;
+}
+
+function changeQty(id,delta){
+  const item=cart.find(i=>i.id===id);
+  item.qty+=delta;
+  if(item.qty<=0) cart=cart.filter(i=>i.id!==id);
+  document.getElementById('cartBadge').textContent=cart.reduce((s,i)=>s+i.qty,0)||0;
+  renderCart();
+}
+function removeFromCart(id){cart=cart.filter(i=>i.id!==id);document.getElementById('cartBadge').textContent=cart.reduce((s,i)=>s+i.qty,0)||0;renderCart();}
+
+function openCheckout(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  const total=cart.reduce((s,i)=>{const b=BOOKS.find(b=>b.id===i.id);return s+b.price*i.qty;},0);
+  document.getElementById('checkoutContent').innerHTML=`
+    <div class="checkout-form">
+      <h3>Teslimat Bilgileri</h3>
+      <div class="form-group"><label>Ad Soyad</label><input type="text" placeholder="Adınız Soyadınız"></div>
+      <div class="form-group"><label>E-posta</label><input type="email" placeholder="ornek@mail.com"></div>
+      <div class="form-group"><label>Adres</label><input type="text" placeholder="Sokak, No, Daire"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Şehir</label><input type="text" placeholder="İstanbul"></div>
+        <div class="form-group"><label>Posta Kodu</label><input type="text" placeholder="34000"></div>
+      </div>
+      <h3 style="margin-top:1.4rem">Ödeme Bilgileri</h3>
+      <div class="form-group"><label>Kart Numarası</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Son Kullanma</label><input type="text" placeholder="AA/YY" maxlength="5"></div>
+        <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3"></div>
+      </div>
+      <div class="cart-total" style="margin-top:1rem"><span>Ödenecek Tutar</span><strong>${total} ₺</strong></div>
+      <button class="btn-place-order" onclick="placeOrder()">Siparişi Tamamla <i class="fas fa-check"></i></button>
+    </div>`;
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+function closeCheckout(){document.getElementById('checkoutOverlay').classList.remove('open');}
+
+function placeOrder(){
+  const items=cart.map(i=>{const b=BOOKS.find(b=>b.id===i.id);return b.title;}).join(', ');
+  const total=cart.reduce((s,i)=>{const b=BOOKS.find(b=>b.id===i.id);return s+b.price*i.qty;},0);
+  const orderId='#SP'+(Math.floor(Math.random()*9000)+1000);
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  userOrders.unshift({id:orderId,title:items,date:dateStr,total:total+' ₺',status:'pending'});
+  cart=[];
+  document.getElementById('cartBadge').textContent=0;
+  pushNotif('fas fa-box',`Siparişiniz ${orderId} alındı! Hazırlanıyor.`);
+  closeCheckout();
+  showToast('Siparişiniz alındı! '+orderId+' 🎉');
+}
+
+function toggleFav(id){
+  favs.includes(id)?favs=favs.filter(f=>f!==id):favs.push(id);
+  document.getElementById('favBadge').textContent=favs.length||0;
+  const liked=favs.includes(id);
+
+  const btn=document.getElementById('fav-'+id);
+  if(btn){
+    btn.innerHTML=`<i class="fa${liked?'s':'r'} fa-heart" style="color:${liked?'#e74c3c':'inherit'}"></i>`;
+    liked?btn.classList.add('liked'):btn.classList.remove('liked');
+  }
+  showToast(liked?'Favorilere eklendi ❤️':'Favorilerden çıkarıldı');
+}
+
+function renderFavs(){
+  if(!favs.length){
+    document.getElementById('favItems').innerHTML='<div class="empty-state"><i class="fas fa-heart"></i>Henüz favori eklemediniz</div>';
+    return;
+  }
+  document.getElementById('favItems').innerHTML='<div class="fav-grid">'+
+    favs.map(id=>favCard(BOOKS.find(b=>b.id===id))).join('')+'</div>';
+}
+
+function pushNotif(icon,text){
+  notifications.unshift({icon,text,time:'Az önce'});
+  notifCount++;
+  const badge=document.getElementById('notifBadge');
+  badge.textContent=notifCount;
+  badge.style.display='flex';
+  renderNotifs();
+}
+function renderNotifs(){
+  const list=document.getElementById('notifList');
+  if(!notifications.length){
+    list.innerHTML='<div class="notif-empty"><i class="fas fa-bell-slash"></i>Henüz bildiriminiz yok</div>';return;
+  }
+  list.innerHTML=notifications.slice(0,8).map(n=>`
+    <div class="notif-item"><i class="${n.icon}"></i><div><p>${n.text}</p><span>${n.time}</span></div></div>`).join('');
+}
+
+function filterBooks(){
+  const cat=document.getElementById('filterCat').value;
+  const author=document.getElementById('filterAuthor').value;
+  const publisher=document.getElementById('filterPublisher').value;
+  const onlyIndirim=document.getElementById('fIndirim').checked;
+  const onlyYeni=document.getElementById('fYeni').checked;
+  const onlyStok=document.getElementById('fStok').checked;
+  const sort=document.getElementById('sortBy').value;
+  filteredBooks=BOOKS.filter(b=>
+    (!cat||b.cat===cat)&&(!author||b.author===author)&&(!publisher||b.publisher===publisher)&&
+    (!onlyIndirim||b.isSale)&&(!onlyYeni||b.isNew)&&(!onlyStok||b.inStock));
+  if(sort==='price_asc') filteredBooks.sort((a,b)=>a.price-b.price);
+  else if(sort==='price_desc') filteredBooks.sort((a,b)=>b.price-a.price);
+  else if(sort==='name') filteredBooks.sort((a,b)=>a.title.localeCompare(b.title));
+  renderArchive();
+}
+function resetFilters(){
+  document.getElementById('filterCat').value='';
+  document.getElementById('filterAuthor').value='';
+  document.getElementById('filterPublisher').value='';
+  document.getElementById('fIndirim').checked=false;
+  document.getElementById('fYeni').checked=false;
+  document.getElementById('fStok').checked=false;
+  document.getElementById('sortBy').value='pop';
+  filteredBooks=[...BOOKS];
+  renderArchive();
+}
+
+function openPanel(type){
+  if(type==='cart'){renderCart();document.getElementById('cartOverlay').classList.add('open');}
+  else if(type==='fav'){renderFavs();document.getElementById('favOverlay').classList.add('open');}
+  else if(type==='orders'){renderOrders();document.getElementById('ordersOverlay').classList.add('open');}
+}
+function closePanel(e,id){if(e.target===document.getElementById(id))document.getElementById(id).classList.remove('open');}
+
+function toggleNotif(){
+  const p=document.getElementById('notifPanel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open')){notifCount=0;document.getElementById('notifBadge').style.display='none';}
+}
+
+function renderOrders(){
+  const STATUS={delivered:'Teslim Edildi',shipping:'Kargoda',pending:'Hazırlanıyor'};
+  document.getElementById('orderItems').innerHTML=userOrders.map(o=>`
+    <div class="order-item">
+      <h4>${o.title}</h4>
+      <div class="order-meta"><span>${o.id} · ${o.date}</span><span class="status ${o.status}">${STATUS[o.status]}</span></div>
+      <div style="margin-top:.4rem;color:var(--gold);font-size:.85rem;font-weight:600">${o.total}</div>
+    </div>`).join('');
+}
+
+function openBookModal(id){
+  const b=BOOKS.find(x=>x.id===id);
+  const inFav=favs.includes(b.id);
+  const coverImg=b.img?`<img src="${b.img}" alt="${b.title}" onload="this.style.opacity=1;this.nextElementSibling&&(this.nextElementSibling.style.display='none')" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;opacity:0;transition:opacity .4s"><span class="emoji-big" style="position:relative;z-index:1;font-size:3.5rem">${b.emoji}</span>`:`<span class="emoji-big">${b.emoji}</span>`;
+  document.getElementById('bookModalContent').innerHTML=`
+    <div class="modal-top">
+      <div class="modal-cover" style="background:${coverColor(b.id)}">
+        ${coverImg}
+        <span class="emoji-big" style="position:relative;z-index:1;${b.img?'opacity:0':''}">${b.emoji}</span>
+      </div>
+      <div class="modal-meta">
+        <span class="modal-cat">${b.cat}</span>
+        <h2>${b.title}</h2>
+        <div class="modal-author">${b.author}</div>
+        <div class="modal-publisher"><i class="fas fa-building" style="color:var(--gold);font-size:.7rem;margin-right:.3rem"></i>${b.publisher}</div>
+        <div class="modal-stars">${'★'.repeat(b.stars)}${'☆'.repeat(5-b.stars)}</div>
+        <div class="modal-price">${b.price} ₺${b.oldPrice?`<s>${b.oldPrice} ₺</s>`:''}</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-info-row">
+        <div class="modal-info-pill"><i class="fas fa-file-alt"></i> ${b.pages} sayfa</div>
+        <div class="modal-info-pill"><i class="fas fa-calendar"></i> ${b.year>0?b.year:'MÖ '+Math.abs(b.year)}</div>
+        <div class="modal-info-pill" style="color:${b.inStock?'var(--green)':'var(--red)'}"><i class="fas fa-circle" style="font-size:.5rem"></i> ${b.inStock?'Stokta var':'Tükendi'}</div>
+      </div>
+      <hr class="modal-divider">
+      <h4>Özet</h4>
+      <p>${b.summary}</p>
+      <div class="modal-actions">
+        <button class="modal-btn-cart" onclick="addToCart(${b.id});closeBookModal()"><i class="fas fa-bag-shopping"></i> Sepete Ekle</button>
+        <button class="modal-btn-fav${inFav?' liked':''}" id="modal-fav-${b.id}" onclick="toggleModalFav(${b.id},this)">
+          <i class="fa${inFav?'s':'r'} fa-heart" style="color:${inFav?'#e74c3c':'var(--muted)'}"></i>
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('bookModal').classList.add('open');
+}
+function toggleModalFav(id,btn){
+  toggleFav(id);
+  const liked=favs.includes(id);
+  btn.innerHTML=`<i class="fa${liked?'s':'r'} fa-heart" style="color:${liked?'#e74c3c':'var(--muted)'}"></i>`;
+  liked?btn.classList.add('liked'):btn.classList.remove('liked');
+}
+function closeBookModal(){document.getElementById('bookModal').classList.remove('open');}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+const POP=[19,4,5,11,8,40,16];
+renderGrid([...new Set(POP)],'popularGrid');
+renderGrid([1,25,33,10,35,41,38],'picksGrid');
+renderGrid([7,25,30,33,48,39,36],'newGrid');
+renderNotifs();
+</script>
+</body>
+</html>
